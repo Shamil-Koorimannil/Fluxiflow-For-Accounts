@@ -1,0 +1,17 @@
+Django>=5.2,<6
+djangorestframework>=3.16,<4
+drf-spectacular>=0.28,<1
+celery[redis]>=5.5,<6
+psycopg[binary]>=3.2,<4
+WeasyPrint>=65,<70
+openpyxl>=3.1,<4
+pytest-django>=4.10,<5
+hypothesis>=6,<7
+factory_boy>=3.3,<4
+ruff>=0.11,<1
+mypy>=1.15,<2
+django-stubs>=5.2,<6
+djangorestframework-stubs>=3.16,<4
+django-storages[s3]>=1.14,<2
+python-dotenv>=1.1,<2
+structlog>=25,<27
