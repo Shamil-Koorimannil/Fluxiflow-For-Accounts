@@ -15,6 +15,8 @@ Agents: add new questions here instead of guessing. Humans: answer and move to "
 | Q8 | Expected data volume (documents/month, users) | Performance targets, hosting | T8.5 |
 | Q9 | Hosting target (AWS, Railway, Fly.io, on-prem)? | T8.6 | T8.6 |
 | Q10 | Do brands share one bank account sometimes? | Inter-brand clearing rules (domain model section 5) | T2.3 |
+| Q11 | What development data should T0.3 seed before the accounting models exist? | Root make setup calls for dev data. The Acme Group scenario needs models introduced in later tasks. | T0.3 |
+| Q12 | Should T0.3 commit a generated client for the operational health check, or should T0.5 land the first generated artifacts? | The root workflow asks for generation while T0.5 owns the client pipeline and sample endpoint. | T0.5 |
 
 ## Decided
 | Q1 | GST first
@@ -27,4 +29,3 @@ Agents: add new questions here instead of guessing. Humans: answer and move to "
 | Q8 | yes
 | Q9 | Hostinger vps
 | Q10 | Yes
-

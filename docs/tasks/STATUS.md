@@ -11,7 +11,7 @@ Total tasks: 82
 |---|---|---|---|---|---|---|
 | T0.1 | Finalize PRD and open questions | Human | none | Todo | | |
 | T0.2 | Accountant review of the domain model | Human (accountant) | T0.1 | Todo | | |
-| T0.3 | Monorepo scaffold | Agent | none | Todo | | |
+| T0.3 | Monorepo scaffold | Agent | none | Blocked | | Fresh-clone verification needs Make, Docker Compose and package access. PR needs a Git remote. |
 | T0.4 | CI and pre-commit | Agent | T0.3 | Todo | | |
 | T0.5 | OpenAPI to TypeScript client pipeline | Agent | T0.3 | Todo | | |
 | T0.6 | Design system | Agent | T0.3 | Todo | | |

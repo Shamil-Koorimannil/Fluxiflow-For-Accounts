@@ -1,37 +1,47 @@
-# Books: AI-agent build package
+# Books
 
-Everything Codex (and other agents) need to build a simple, multi-brand, multi-currency accounting app, "Zoho Books but less complicated".
+Books is a multi-brand, multi-currency accounting app. This scaffold contains the
+Django API, React frontend and local development services.
 
-## What is here
-```
-AGENTS.md                      # Rules every agent reads first (root)
-backend/AGENTS.md              # Django/ledger-specific rules
-frontend/AGENTS.md             # React/UX-specific rules
-.github/pull_request_template.md
-docs/
-  01-prd.md                    # Scope, personas, MVP, metrics
-  02-domain-model.md           # Accounting authority: ledger, posting rules, FX, edits, split-readiness
-  03-ux-principles.md          # Navigation, screen specs, glossary, targets
-  04-architecture.md           # Stack, module boundaries, API conventions, ADRs
-  05-testing-and-dod.md        # Ledger invariants, CI gates, Definition of Done
-  open-questions.md            # Decisions still needed
-  tasks/
-    README.md                  # Task protocol + Codex prompt templates + parallel lanes
-    STATUS.md                  # Progress tracker (all tasks)
-    BACKLOG.md                 # Follow-ups
-    phase-00 ... phase-10      # Task-wise plan with deliverables and acceptance criteria
+## Local development
+
+Use a POSIX environment (Linux, macOS, or WSL) with Python 3.12, Node.js 22 and
+npm, GNU Make, and Docker with Compose v2 and a running Docker engine.
+
+```sh
+make setup && make dev
 ```
 
-## How to start
-1. Create a new Git repo and copy this folder's contents to its root. Commit.
-2. Answer the questions in `docs/open-questions.md` (at minimum Q1-Q5). This is task **T0.1**.
-3. Ask your accountant to review `docs/02-domain-model.md` (**T0.2**). Phase 2 must not start without it.
-4. Run **T0.3** (scaffold) with Codex using the prompt template in `docs/tasks/README.md`. Then T0.4, T0.5, T0.6 in parallel worktrees.
-5. Approve the four prototype screens (**T0.7**) before building real UI.
-6. Work through the phases in order of `docs/tasks/STATUS.md`. One task = one branch = one PR. Use a second agent for review, and a human for anything marked "human review".
+Setup creates `.env` from `.env.example` on the first run, installs dependencies,
+starts Postgres, Redis, MinIO and Mailpit, and applies migrations. Development
+data is tracked in [Q11](docs/open-questions.md). Dev starts Django, Vite and
+the Celery worker. Press Ctrl+C to stop them. Run `docker compose down` to stop
+the local services while retaining their data.
 
-## First Codex prompt (copy-paste)
-```
-Read AGENTS.md. Execute task T0.3 (Monorepo scaffold) from docs/tasks/phase-00-foundation.md.
-Follow the task workflow in AGENTS.md section 7. Open a PR when `make check` passes.
-```
+| Service | Local URL |
+| --- | --- |
+| Frontend | http://127.0.0.1:5173/ |
+| Django liveness | http://127.0.0.1:8000/healthz |
+| PostgreSQL readiness | http://127.0.0.1:8000/readyz |
+| MinIO console | http://127.0.0.1:9001/ |
+| Mailpit inbox | http://127.0.0.1:8025/ |
+
+`/healthz` checks that Django is responding. `/readyz` returns HTTP 503 when
+PostgreSQL is unavailable. The example credentials are for local development.
+
+## Checks and changes
+
+| Command | Purpose |
+| --- | --- |
+| `make check` | Run lint, type checks and tests before a PR |
+| `make lint` | Run Ruff, ESLint and Prettier |
+| `make typecheck` | Run mypy and TypeScript |
+| `make test` | Run pytest and Vitest |
+| `make e2e` | Install Chromium for Playwright and run the frontend smoke test |
+| `make migrate` | Apply database migrations |
+| `make migrations` | Generate migrations for review |
+| `make openapi` | Generate the OpenAPI schema and TypeScript client |
+
+On Linux, install Playwright's Chromium system dependencies if the host lacks
+them. See [AGENTS.md](AGENTS.md) for project rules and
+[task status](docs/tasks/STATUS.md) for the implementation plan.
